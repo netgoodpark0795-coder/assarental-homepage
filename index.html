@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아싸렌탈 | 복합기·프린터·컴퓨터·TV 사무기기 렌탈</title>
+<meta name="description" content="아싸렌탈 본점 - 복합기, 프린터, 컴퓨터·노트북, 모니터·대형TV, 문서세단기, 플로터 임대. 전국 모든 지역 설치 가능. 상담 1800-0795">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="icon" type="image/svg+xml" href="images/logo/logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="branch-tab">본점</span>
+    <a class="login" href="#" aria-disabled="true" title="로그인은 준비 중이에요">로그인</a>
+  </div>
+</div>
+
+<header class="top">
+  <form class="search" role="search" action="#" onsubmit="return findProduct(this)">
+    <label class="sr-only" for="q">상품명</label>
+    <input id="q" name="q" type="search" placeholder="검색어를 입력해주세요" autocomplete="off">
+    <button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </form>
+  <a class="logo" href="#"><img src="images/logo/logo.svg" alt="아싸렌탈" width="300" height="90"></a>
+  <div class="top-call">
+    <span class="top-call-label">친절 상담</span>
+    <a href="tel:1800-0795"><strong>1800-0795</strong></a>
+    <span class="direct">양평/남양주 직영</span>
+  </div>
+</header>
+
+<nav class="menu" aria-label="카테고리">
+  <ul><li><a href="#inkjet">잉크젯복합기</a></li><li><a href="#laser">레이저복합기</a></li><li><a href="#shredder">문서세단기</a></li><li><a href="#computer">컴퓨터·노트북</a></li><li><a href="#tv">모니터·대형TV</a></li><li><a href="#plotter">플로터</a></li><li><a href="#medical">의료기기</a></li><li><a href="#location">전국지점안내</a></li><li><a href="#faq">FAQ</a></li><li><a href="#event">이벤트</a></li></ul>
+</nav>
+
+<main>
+<section class="main-banner" aria-label="메인 배너">
+  <h1 class="sr-only">아싸렌탈 - 전국 모든 지역 설치 가능, 잉크젯 가격으로 레이저 렌탈하자</h1>
+  <div class="banner-track">
+    <a class="banner-slide" href="#laser"><img src="images/banner/banner-1.png" width="1648" height="591" alt="전국 모든 지역 설치 가능 잉크젯 가격으로 레이저 렌탈하자"></a>
+    <a class="banner-slide" href="#computer"><img src="images/banner/banner-2.png" width="1648" height="591" alt="대기업 정품 컴퓨터 사무용 노트북/컴퓨터 렌탈"></a>
+    <a class="banner-slide" href="#laser"><img src="images/banner/banner-3.png" width="1648" height="591" alt="이번달 미사용 매수는 다음달에 사용! 남은 매수 꼼꼼히 챙겨드립니다."></a>
+    <a class="banner-slide" href="#event"><img src="images/banner/banner-5.png" width="1648" height="591" alt="전국 통일가격 임대 이벤트 아싸렌탈 특가진행"></a>
+  </div>
+  <div class="banner-dots" role="tablist" aria-label="배너 고르기"></div>
+</section>
+
+<section class="section service">
+  <h2 class="sr-only">아싸렌탈 서비스</h2>
+  <ul class="service-grid">
+    <li><img src="images/service/service1.png" alt="전국 모든 지역 배송비 + 설치비 무료" width="460" height="534" loading="lazy"></li>
+    <li><img src="images/service/service2.png" alt="업계 최다 기본매수 제공" width="460" height="534" loading="lazy"></li>
+    <li><img src="images/service/service3.png" alt="방문서비스 및 실시간 원격서비스" width="460" height="534" loading="lazy"></li>
+    <li><img src="images/service/service4.png" alt="미사용 매수 이월 누적" width="460" height="534" loading="lazy"></li>
+  </ul>
+</section>
+
+<section class="section as">
+  <h2>A/S가 빠릅니다</h2>
+  <ul class="as-list">
+    <li><strong>당일 방문</strong><span>24시간 이내 처리</span></li>
+    <li><strong>오후 3시까지 접수</strong><span>당일 처리</span></li>
+    <li><strong>A/S 지역</strong><span>서울 전 지역</span></li>
+  </ul>
+</section>
+
+<section class="section products" id="inkjet">
+  <h2>잉크젯복합기 <span class="count">11종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/inkjet/thumb-GX7192_1_600x600.png" alt="캐논 A4칼라잉크젯복합기 GX7192 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A4칼라잉크젯복합기 GX7192 3년약정</p><p class="card-price">월 <strong>30,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-7Jeh7IaQL6290_600x600.png" alt="Epson A4칼라잉크젯복합기 L6290 3년약정" width="600" height="600" loading="lazy"><p class="card-name">Epson A4칼라잉크젯복합기 L6290 3년약정</p><p class="card-price">월 <strong>27,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-hp9110b_600x600.png" alt="HP 9110b(hp8210 후속모델) A4칼라잉크젯프린터 3년약정" width="600" height="600" loading="lazy"><p class="card-name">HP 9110b(hp8210 후속모델) A4칼라잉크젯프린터 3년약정</p><p class="card-price">월 <strong>27,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-hp9730_600x600.png" alt="HP 9730 (HP 7740후속모델) A3칼라잉크젯복합기" width="600" height="600" loading="lazy"><p class="card-name">HP 9730 (HP 7740후속모델) A3칼라잉크젯복합기</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-hp9720_600x600.png" alt="HP 9720 (HP 7720후속모델) A3칼라잉크젯복합기 3년약정" width="600" height="600" loading="lazy"><p class="card-name">HP 9720 (HP 7720후속모델) A3칼라잉크젯복합기 3년약정</p><p class="card-price">월 <strong>35,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-hp7740_600x600.png" alt="HP 7740 A3칼라잉크젯복합기 3년약정" width="600" height="600" loading="lazy"><p class="card-name">HP 7740 A3칼라잉크젯복합기 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+  </ul>
+  <details class="more"><summary>잉크젯복합기 5종 더 보기</summary>
+  <ul class="grid">
+<li class="card"><img src="images/products/inkjet/thumb-hp9120b_600x600.png" alt="HP A4칼라잉크젯복합기 9120b(9010 후속모델) 3년약정" width="600" height="600" loading="lazy"><p class="card-name">HP A4칼라잉크젯복합기 9120b(9010 후속모델) 3년약정</p><p class="card-price">월 <strong>27,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-7LqQ64W8GX7092_1_600x600.png" alt="캐논 A4칼라잉크젯복합기 GX7092(GX7090) 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A4칼라잉크젯복합기 GX7092(GX7090) 3년약정</p><p class="card-price">월 <strong>30,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-7Jeh7IaQEMC800_1_600x600.png" alt="Epson A4칼라잉크젯복합기 EM-C800 3년약정" width="600" height="600" loading="lazy"><p class="card-name">Epson A4칼라잉크젯복합기 EM-C800 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-7Jeh7IaQL15160_600x600.png" alt="Epson A3칼라잉크젯복합기 L15160 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">Epson A3칼라잉크젯복합기 L15160 임대 3년약정</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/inkjet/thumb-7Jeh7IaQL6570_600x600.png" alt="Epson A4칼라잉크젯복합기 L6570 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">Epson A4칼라잉크젯복합기 L6570 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+  </ul></details>
+  <a class="inline-call" href="tel:1800-0795">잉크젯복합기 임대 문의 1800-0795</a>
+</section>
+
+<section class="section products" id="laser">
+  <h2>레이저복합기 <span class="count">33종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRC3326_1_600x600.png" alt="캐논 A3칼라복합기 iR C3026 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR C3026 임대 3년약정</p><p class="card-price">월 <strong>45,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRC3322_1_600x600.png" alt="캐논 A3칼라복합기 iR C3022 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR C3022 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLX6250LX_600x600.png" alt="삼성 A3칼라복합기 SL-X6250LX 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3칼라복합기 SL-X6250LX 임대 3년약정</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLX5230NR_600x600.png" alt="삼성 A3칼라복합기 SL-X5230NR 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3칼라복합기 SL-X5230NR 임대 3년약정</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLX7400LX_600x600.png" alt="삼성 A3칼라복합기 SL-X7400LX 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3칼라복합기 SL-X7400LX 임대 3년약정</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLK5250NR_600x600.png" alt="삼성 A3흑백복합기 SL-K5250NR 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3흑백복합기 SL-K5250NR 임대 3년약정</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+  </ul>
+  <details class="more"><summary>레이저복합기 27종 더 보기</summary>
+  <ul class="grid">
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLK5300NR_1_600x600.png" alt="삼성 A3흑백복합기 SL-K5300NR 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3흑백복합기 SL-K5300NR 임대 3년약정</p><p class="card-price">월 <strong>70,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7Jeh7IaQAMC4000_1_600x600.png" alt="엡손 A3칼라복합기 AM-C4000 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">엡손 A3칼라복합기 AM-C4000 임대 3년약정</p><p class="card-price">월 <strong>155,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7Iug64E66as7L2UN621_600x600.png" alt="신도리코 A3흑백복합기 N621 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">신도리코 A3흑백복합기 N621 임대 3년약정</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7Iug64E66as7L2UN620_600x600.png" alt="신도리코 A3흑백복합기 N620 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">신도리코 A3흑백복합기 N620 임대 3년약정</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7Iug64E66as7L2UD471_1_600x600.png" alt="신도리코 A3칼라복합기 D471 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">신도리코 A3칼라복합기 D471 임대 3년약정</p><p class="card-price">월 <strong>80,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7Iug64E66as7L2UD470_1_600x600.png" alt="신도리코 A3칼라복합기 D470 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">신도리코 A3칼라복합기 D470 임대 3년약정</p><p class="card-price">월 <strong>70,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-IM2500_600x600.png" alt="리코 A3흑백복합기 IM 2500 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">리코 A3흑백복합기 IM 2500 임대 3년약정</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-IMC3010_600x600.png" alt="리코 A3칼라복합기 IM C3010 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">리코 A3칼라복합기 IM C3010 임대 3년약정</p><p class="card-price">월 <strong>100,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-IMC2010_600x600.png" alt="리코 A3칼라복합기 IM C2010 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">리코 A3칼라복합기 IM C2010 임대 3년약정</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-6rWQ7IS46528M8130cidn_1_600x600.png" alt="교세라 A3칼라복합기 Kyocera M8130cidn 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">교세라 A3칼라복합기 Kyocera M8130cidn 임대 3년약정</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7Jeh7IaQEMC8100_1_600x600.png" alt="엡손 A3칼라복합기 EM-C8100 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">엡손 A3칼라복합기 EM-C8100 임대 3년약정</p><p class="card-price">월 <strong>70,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRADVC5550i_1_600x600.png" alt="캐논 A3칼라복합기 iR ADV C5550i 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR ADV C5550i 임대 3년약정</p><p class="card-price">월 <strong>100,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRADVDXC3926_1_600x600.png" alt="캐논 A3칼라복합기 iR ADV DX C3926 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR ADV DX C3926 임대 3년약정</p><p class="card-price">월 <strong>80,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRADVDXC3922_1_600x600.png" alt="캐논 A3칼라복합기 iR ADV DX C3922 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR ADV DX C3922 임대 3년약정</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRC3326_1_600x600.png" alt="캐논 A3칼라복합기 iR C3326 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR C3326 임대 3년약정</p><p class="card-price">월 <strong>45,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7LqQ64W8iRC3322_1_600x600.png" alt="캐논 A3칼라복합기 iR C3322 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">캐논 A3칼라복합기 iR C3322 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLX9400LX_1_600x600.png" alt="삼성 A3칼라복합기 SL-X9400LX 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3칼라복합기 SL-X9400LX 임대 3년약정</p><p class="card-price">월 <strong>200,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLX4255LX_1_600x600.png" alt="삼성 A3칼라복합기 SL-X4255LX 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3칼라복합기 SL-X4255LX 임대 3년약정</p><p class="card-price">월 <strong>45,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLX3220NR_600x600.png" alt="삼성 A3칼라복합기 SL-X3220NR 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 A3칼라복합기 SL-X3220NR 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-67iM6528642UHLL5200DW_600x600.png" alt="브라더 HL-L5200DW A4흑백프린터 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">브라더 HL-L5200DW A4흑백프린터 임대 3년약정</p><p class="card-price">월 <strong>30,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-67iM6528642UMFCL5700DN_600x600.png" alt="브라더 MFC-L5700DN A4흑백복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">브라더 MFC-L5700DN A4흑백복합기 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-67iM6528642UMFCL8900CDW_600x600.png" alt="브라더 MFC-L8900CDW A4칼라복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">브라더 MFC-L8900CDW A4칼라복합기 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-6rWQ7IS46528MA3500cifx_1_600x600.png" alt="교세라 ECOSYS MA3500cifx(M6630후속) A4칼라복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">교세라 ECOSYS MA3500cifx(M6630후속) A4칼라복합기 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-6rWQ7IS46528MA2600cfx_600x600.png" alt="교세라 ECOSYS MA2600cfx(M5526후속모델) A4칼라복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">교세라 ECOSYS MA2600cfx(M5526후속모델) A4칼라복합기 임대 3년약정</p><p class="card-price">월 <strong>35,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-ma2101_pedestal_v2_600x600.png" alt="교세라 ECOSYS MA2101cfx A4칼라복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">교세라 ECOSYS MA2101cfx A4칼라복합기 임대 3년약정</p><p class="card-price">월 <strong>29,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLM3890FW_1_600x600.png" alt="삼성 SL-M3890FW A4흑백복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 SL-M3890FW A4흑백복합기 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/laser/thumb-7IK87ISxSLC2470FR_1_600x600.png" alt="삼성 SL-C2470FR A4칼라복합기 임대 3년약정" width="600" height="600" loading="lazy"><p class="card-name">삼성 SL-C2470FR A4칼라복합기 임대 3년약정</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+  </ul></details>
+  <a class="inline-call" href="tel:1800-0795">레이저복합기 임대 문의 1800-0795</a>
+</section>
+
+<section class="section products" id="shredder">
+  <h2>문서세단기 <span class="count">6종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/shredder/thumb-KS1310CL_600x600.png" alt="대진코스탈 KS-1310CL (120리터 대형)" width="600" height="600" loading="lazy"><p class="card-name">대진코스탈 KS-1310CL (120리터 대형)</p><p class="card-price">월 <strong>70,000</strong>원</p></li>
+<li class="card"><img src="images/products/shredder/thumb-KS1300C_600x600.png" alt="대진코스탈 KS-1300C (105리터 대형)" width="600" height="600" loading="lazy"><p class="card-name">대진코스탈 KS-1300C (105리터 대형)</p><p class="card-price">월 <strong>60,000</strong>원</p></li>
+<li class="card"><img src="images/products/shredder/thumb-KS1275D_600x600.png" alt="대진코스탈 KS-1275D(78리터 대형)" width="600" height="600" loading="lazy"><p class="card-name">대진코스탈 KS-1275D(78리터 대형)</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/shredder/thumb-KS1245A_600x600.png" alt="대진코스탈 KS-1245A(37리터 중형)" width="600" height="600" loading="lazy"><p class="card-name">대진코스탈 KS-1245A(37리터 중형)</p><p class="card-price">월 <strong>30,000</strong>원</p></li>
+<li class="card"><img src="images/products/shredder/thumb-NM18X_600x600.png" alt="대진코스탈 N-M18X(35리터 중형)" width="600" height="600" loading="lazy"><p class="card-name">대진코스탈 N-M18X(35리터 중형)</p><p class="card-price">월 <strong>25,000</strong>원</p></li>
+<li class="card"><img src="images/products/shredder/thumb-NB08CD_600x600.png" alt="대진코스탈 N-B08CD(20리터 소형)" width="600" height="600" loading="lazy"><p class="card-name">대진코스탈 N-B08CD(20리터 소형)</p><p class="card-price">월 <strong>15,000</strong>원</p></li>
+  </ul>
+  <a class="inline-call" href="tel:1800-0795">문서세단기 임대 문의 1800-0795</a>
+</section>
+
+<section class="section products" id="computer">
+  <h2>컴퓨터·노트북 <span class="count">6종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/computer/thumb-7KCE66y46rCA7Jqp64W47Yq467aB_600x600.png" alt="전문가용 인텔코어 i7 11세대 삼성 LG그램" width="600" height="600" loading="lazy"><p class="card-name">전문가용 인텔코어 i7 11세대 삼성 LG그램</p><p class="card-price">월 <strong>70,000</strong>원</p></li>
+<li class="card"><img src="images/products/computer/thumb-6rOg7IKs7JaR7JeF66y07Jqp64W47Yq467aB_600x600.png" alt="고사양 업무용 인텔코어 i5 10세대 삼성LG그램" width="600" height="600" loading="lazy"><p class="card-name">고사양 업무용 인텔코어 i5 10세대 삼성LG그램</p><p class="card-price">월 <strong>40,000</strong>원</p></li>
+<li class="card"><img src="images/products/computer/thumb-64uo7Iic7JeF66y07Jqp64W47Yq467aB_600x600.png" alt="단순업무용 인텔코어 i5 6세대 삼성LG" width="600" height="600" loading="lazy"><p class="card-name">단순업무용 인텔코어 i5 6세대 삼성LG</p><p class="card-price">월 <strong>25,000</strong>원</p></li>
+<li class="card"><img src="images/products/computer/thumb-65SU7J6Q7J247Jqp7Lu07ZOo7YSw_600x600.png" alt="디자인용 컴퓨터" width="600" height="600" loading="lazy"><p class="card-name">디자인용 컴퓨터</p><p class="card-price">월 <strong>50,000</strong>원</p></li>
+<li class="card"><img src="images/products/computer/thumb-7JeF66y07Jqp7Lu07ZOo7YSw_600x600.png" alt="업무용 컴퓨터(삼성,LG 브랜드제품)" width="600" height="600" loading="lazy"><p class="card-name">업무용 컴퓨터(삼성,LG 브랜드제품)</p><p class="card-price">월 <strong>30,000</strong>원</p></li>
+<li class="card"><img src="images/products/computer/thumb-7IKs66y07Jqp7Lu07ZOo7YSw_600x600.png" alt="사무용 컴퓨터(삼성,LG 브랜드제품)" width="600" height="600" loading="lazy"><p class="card-name">사무용 컴퓨터(삼성,LG 브랜드제품)</p><p class="card-price">월 <strong>25,000</strong>원</p></li>
+  </ul>
+  <a class="inline-call" href="tel:1800-0795">컴퓨터·노트북 임대 문의 1800-0795</a>
+</section>
+
+<section class="section products" id="tv">
+  <h2>모니터·대형TV <span class="count">4종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/tv/thumb-85TV_600x600.png" alt="프리즘코리아 SMART QLED TV 85형(216cm) 4K UHD" width="600" height="600" loading="lazy"><p class="card-name">프리즘코리아 SMART QLED TV 85형(216cm) 4K UHD</p><p class="card-price">월 <strong>750,000</strong>원</p></li>
+<li class="card"><img src="images/products/tv/thumb-75TV_600x600.png" alt="프리즘코리아 SMART QLED TV 75형(190cm) 4K UHD" width="600" height="600" loading="lazy"><p class="card-name">프리즘코리아 SMART QLED TV 75형(190cm) 4K UHD</p><p class="card-price">월 <strong>450,000</strong>원</p></li>
+<li class="card"><img src="images/products/tv/thumb-65TV_600x600.png" alt="프리즘코리아 SMART LED TV 65형(165cm) 4K UHD" width="600" height="600" loading="lazy"><p class="card-name">프리즘코리아 SMART LED TV 65형(165cm) 4K UHD</p><p class="card-price">월 <strong>300,000</strong>원</p></li>
+<li class="card"><img src="images/products/tv/thumb-55TV_600x600.png" alt="프리즘코리아 LED TV 55형(139cm) 4K UHD / PTI550UHD" width="600" height="600" loading="lazy"><p class="card-name">프리즘코리아 LED TV 55형(139cm) 4K UHD / PTI550UHD</p><p class="card-price">월 <strong>200,000</strong>원</p></li>
+  </ul>
+  <a class="inline-call" href="tel:1800-0795">모니터·대형TV 임대 문의 1800-0795</a>
+</section>
+
+<section class="section products" id="plotter">
+  <h2>플로터 <span class="count">4종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/plotter/thumb-T730_600x600.png" alt="HP 디자인젯 T730-36(A0) 플로터" width="600" height="600" loading="lazy"><p class="card-name">HP 디자인젯 T730-36(A0) 플로터</p><p class="card-price">월 <strong>100,000</strong>원</p></li>
+<li class="card"><img src="images/products/plotter/thumb-T230_600x600.png" alt="HP 디자인젯 T230 24인치" width="600" height="600" loading="lazy"><p class="card-name">HP 디자인젯 T230 24인치</p><p class="card-price">월 <strong>90,000</strong>원</p></li>
+<li class="card"><img src="images/products/plotter/thumb-TC21_600x600.png" alt="Canon TC-21 24인치(형)" width="600" height="600" loading="lazy"><p class="card-name">Canon TC-21 24인치(형)</p><p class="card-price">월 <strong>90,000</strong>원</p></li>
+<li class="card"><img src="images/products/plotter/thumb-T120_600x600.png" alt="디자인젯 T120 플로터 24형 A1출력" width="600" height="600" loading="lazy"><p class="card-name">디자인젯 T120 플로터 24형 A1출력</p><p class="card-price">월 <strong>70,000</strong>원</p></li>
+  </ul>
+  <a class="inline-call" href="tel:1800-0795">플로터 임대 문의 1800-0795</a>
+</section>
+
+<section class="section products" id="medical">
+  <h2>의료기기 <span class="count">1종</span></h2>
+  <ul class="grid">
+<li class="card"><img src="images/products/medical/thumb-K20P_1_600x600.png" alt="앉아서 재활하는 CPM RESILION K20P" width="600" height="600" loading="lazy"><p class="card-name">앉아서 재활하는 CPM RESILION K20P</p><p class="card-price">월 <strong>290,000</strong>원</p></li>
+  </ul>
+  <a class="inline-call" href="tel:1800-0795">의료기기 임대 문의 1800-0795</a>
+</section>
+
+<section class="section reviews" id="reviews">
+  <h2>설치 후기</h2>
+  <ul class="review-list">
+<li class="review"><img src="images/reviews/40289c9d2ec8e0c6c41bdf304410a144_1796359824_5348.jpg" alt="구리 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">구리 복합기 렌탈</p><p class="review-title">구리시 인창동 사무실 스캔·출력 업무 고민 해결! 삼성 SL-X5230NR A3 컬러 레이저 복합기 설치 후기</p></div></li>
+<li class="review"><img src="images/reviews/58da0c73f08a1c90d46d20de54bc812d_1796266387_4429.jpg" alt="다산 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">다산 복합기 렌탈</p><p class="review-title">다산신도시 OO보험 지사 사무실 신규 오픈! 삼성 K4250LX + 엡손 WF-C5290 5대 + 문서파쇄기 풀패키지 신속 설치 후기</p></div></li>
+<li class="review"><img src="images/reviews/58da0c73f08a1c90d46d20de54bc812d_1796265743_4001.jpg" alt="다산 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">다산 복합기 렌탈</p><p class="review-title">다산신도시 디자인회사 엡손 EM-C8100 A3 컬러 복합기 설치 후기</p></div></li>
+<li class="review"><img src="images/reviews/58da0c73f08a1c90d46d20de54bc812d_1796265989_2033.jpg" alt="양평 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">양평 복합기 렌탈</p><p class="review-title">OO교회 두꺼운 주보·초청장·라벨지 인쇄 해결! 후면 급지 지원 엡손 WF-C8100 신속 설치 후기</p></div></li>
+<li class="review"><img src="images/reviews/58da0c73f08a1c90d46d20de54bc812d_1796265608_7886.jpg" alt="구리 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">구리 복합기 렌탈</p><p class="review-title">책상 아래 VIP석을 찾은 교세라 MA2101cwfx 설치 후기</p></div></li>
+<li class="review"><img src="images/reviews/58da0c73f08a1c90d46d20de54bc812d_1796266510_0766.jpg" alt="구리 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">구리 복합기 렌탈</p><p class="review-title">구리시 사무실 인원 증가로 캐논 GX7192 무한잉크 복합기 신속 추가 설치 후기</p></div></li>
+<li class="review"><img src="images/reviews/58da0c73f08a1c90d46d20de54bc812d_1796266479_7532.jpg" alt="파주 복합기 렌탈 설치 사진" width="700" height="700" loading="lazy"><div><p class="review-tag">파주 복합기 렌탈</p><p class="review-title">파주시 신규 사무실 오픈! 정품 잉크로 인쇄 품질 좋은 엡손 WF-EM C800 신속 설치 후기</p></div></li>
+  </ul>
+</section>
+
+<section class="section blog" id="blog">
+  <div class="blog-head">
+    <h2>블로그 소식</h2>
+    <a class="blog-more" href="https://blog.naver.com/djpark_kr" target="_blank" rel="noopener">블로그 바로가기</a>
+  </div>
+    <!-- BLOG:START (scripts/fetch-blog.mjs가 자동으로 채우는 곳: 손으로 고치지 마세요) -->
+    <ul class="blog-list">
+      <li class="blog-card"><a href="https://blog.naver.com/djpark_kr/224504424950" target="_blank" rel="noopener">
+        <img src="images/blog/224504424950.jpg" alt="남양주 복합기 임대, 다산·별내·화도 사무실 학원 복사기 렌탈 고르는 기준" loading="lazy" width="365" height="365">
+        <p class="blog-title">남양주 복합기 임대, 다산·별내·화도 사무실 학원 복사기 렌탈 고르는 기준</p>
+        <p class="blog-date">2026.12.04</p>
+      </a></li>
+      <li class="blog-card"><a href="https://blog.naver.com/djpark_kr/224498757611" target="_blank" rel="noopener">
+        <img src="images/blog/224498757611.jpg" alt="캐논 GX7090 팩스 벨 울림 횟수 늘리기, 전화 받기 전에 팩스로 넘어갈 때 설정 방법" loading="lazy" width="365" height="365">
+        <p class="blog-title">캐논 GX7090 팩스 벨 울림 횟수 늘리기, 전화 받기 전에 팩스로 넘어갈 때 설정 방법</p>
+        <p class="blog-date">2026.11.30</p>
+      </a></li>
+      <li class="blog-card"><a href="https://blog.naver.com/djpark_kr/224470610088" target="_blank" rel="noopener">
+        <img src="images/blog/224470610088.jpg" alt="양평 방송용 컴퓨터 임대 설치, 아파트 관리실에 다녀왔어요" loading="lazy" width="365" height="365">
+        <p class="blog-title">양평 방송용 컴퓨터 임대 설치, 아파트 관리실에 다녀왔어요</p>
+        <p class="blog-date">2026.11.09</p>
+      </a></li>
+      <li class="blog-card"><a href="https://blog.naver.com/djpark_kr/224467025481" target="_blank" rel="noopener">
+        <img src="images/blog/224467025481.jpg" alt="의정부 업무용 노트북 렌탈 설치, 보험회사 사무실에 다녀왔어요" loading="lazy" width="365" height="365">
+        <p class="blog-title">의정부 업무용 노트북 렌탈 설치, 보험회사 사무실에 다녀왔어요</p>
+        <p class="blog-date">2026.11.06</p>
+      </a></li>
+      <li class="blog-card"><a href="https://blog.naver.com/djpark_kr/224465506997" target="_blank" rel="noopener">
+        <img src="images/blog/224465506997.jpg" alt="금천구 사무실 노트북 데스크탑 복합기 설치, 통신영업회사 임대영업" loading="lazy" width="365" height="365">
+        <p class="blog-title">금천구 사무실 노트북 데스크탑 복합기 설치, 통신영업회사 임대영업</p>
+        <p class="blog-date">2026.11.05</p>
+      </a></li>
+      <li class="blog-card"><a href="https://blog.naver.com/djpark_kr/224464670519" target="_blank" rel="noopener">
+        <img src="images/blog/224464670519.jpg" alt="브라더 흑백레이저복합기  MFC-L5700DN 출력물에 검은 줄이 생겨서 수리하고 왔어요." loading="lazy" width="365" height="365">
+        <p class="blog-title">브라더 흑백레이저복합기  MFC-L5700DN 출력물에 검은 줄이 생겨서 수리하고 왔어요.</p>
+        <p class="blog-date">2026.11.04</p>
+      </a></li>
+    </ul>
+    <!-- BLOG:END -->
+</section>
+
+<section class="section location" id="location">
+  <h2>본점·지사 안내 · 오시는 길</h2>
+  <div class="branches">
+    <div class="branch branch-main">
+      <span class="badge">본점</span>
+      <p class="branch-name">아싸렌탈 본점</p>
+      <p class="branch-addr">서울시 용산구 원효로2가 1번지 원효오피스텔 301호</p>
+    </div>
+    <div class="branch-subs">
+      <div class="branch">
+        <span class="badge badge-sub">직영 지사</span>
+        <p class="branch-name">남양주다산지사</p>
+        <p class="branch-addr">경기 남양주시 다산지금로 202 한강DIMC테라타워 A동 76호</p>
+        <a class="branch-map" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%20%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%8B%A4%EC%82%B0%EC%A7%80%EA%B8%88%EB%A1%9C%20202" target="_blank" rel="noopener">지도 보기</a>
+      </div>
+      <div class="branch">
+        <span class="badge badge-sub">직영 지사</span>
+        <p class="branch-name">양평지사</p>
+        <p class="branch-addr">경기도 양평군 용문면 광탄문화마을2길 10</p>
+        <a class="branch-map" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%96%91%ED%8F%89%EA%B5%B0%20%EC%9A%A9%EB%AC%B8%EB%A9%B4%20%EA%B4%91%ED%83%84%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%842%EA%B8%B8%2010" target="_blank" rel="noopener">지도 보기</a>
+      </div>
+    </div>
+    <dl class="branch-common">
+      <div><dt>대표 전화</dt><dd><a href="tel:1800-0795">1800-0795</a></dd></div>
+      <div><dt>영업시간</dt><dd>월요일~금요일, 오전 9시~오후 5시<br>쉬는 날: 법정공휴일</dd></div>
+    </dl>
+    <p class="branch-note">본점과 지사 모두 대표 전화와 영업시간이 같습니다.</p>
+  </div>
+  <p class="map-label">본점 지도</p>
+  <div class="map">
+    <div id="daumRoughmapContainer1641885283292" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+  </div>
+  <a class="btn btn-line" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9B%90%ED%9A%A8%EB%A1%9C2%EA%B0%80%201" target="_blank" rel="noopener">카카오맵에서 크게 보기</a>
+</section>
+
+<section class="section ask" id="faq">
+  <h2>FAQ</h2>
+  <p>궁금한 점은 전화로 문의해 주세요.</p>
+  <a class="btn btn-call" href="tel:1800-0795">전화 문의 1800-0795</a>
+</section>
+
+<section class="section ask" id="event">
+  <h2>이벤트</h2>
+  <p>진행 중인 이벤트는 전화로 문의해 주세요.</p>
+  <a class="btn btn-call" href="tel:1800-0795">전화 문의 1800-0795</a>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="images/logo/logo_w.svg" alt="아싸렌탈" width="150" height="45">
+  <p><strong>(주)태양프라자</strong></p>
+  <p>대표 : 박동진</p>
+  <p>주소 : 서울 용산구 원효로2가 1번지 원효오피스텔 301호</p>
+  <p>전화 : <a href="tel:02-3272-3663">02-3272-3663</a></p>
+  <p>사업자 등록번호 : 106-86-34234</p>
+  <p>통신판매업신고번호 : 제 2007-3020095-04806호</p>
+  <p class="copy">Copyright © 아싸렌탈. All Rights Reserved.</p>
+</footer>
+
+<div class="callbar">
+  <a class="callbar-tel" href="tel:1800-0795">📞 전화 상담</a>
+  <a class="callbar-kakao" href="https://open.kakao.com/o/sotfveZd" target="_blank" rel="noopener">💬 카톡 상담</a>
+</div>
+
+<script>
+/* 상품 검색: 이 페이지의 상품 중에서 찾아 그 자리로 이동한다 */
+function findProduct(form) {
+  var q = form.q.value.trim().toLowerCase().replace(/\s+/g, '');
+  if (!q) return false;
+  var cards = document.querySelectorAll('.card');
+  for (var i = 0; i < cards.length; i++) {
+    var name = cards[i].querySelector('.card-name').textContent.toLowerCase().replace(/\s+/g, '');
+    if (name.indexOf(q) > -1) {
+      var d = cards[i].closest('details'); if (d) d.open = true;
+      document.querySelectorAll('.card.found').forEach(function (c) { c.classList.remove('found'); });
+      cards[i].classList.add('found');
+      cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+  }
+  alert('찾는 상품이 없어요. 전화로 문의해 주세요: 1800-0795');
+  return false;
+}
+document.querySelector('.login').addEventListener('click', function (e) { e.preventDefault(); });
+</script>
+<script>
+/* 메인 배너: 9초마다 다음 배너로, 끝에서는 처음으로 (사이트와 같은 방식) */
+(function () {
+  var track = document.querySelector('.banner-track');
+  var slides = track.querySelectorAll('.banner-slide');
+  var dotsBox = document.querySelector('.banner-dots');
+  var current = 0, timer;
+  /* 양옆에 이전/다음 배너가 늘 보이도록 앞뒤에 복사본을 하나씩 붙인다 */
+  var first = slides[0].cloneNode(true), last = slides[slides.length - 1].cloneNode(true);
+  [first, last].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.querySelector('img').alt = ''; });
+  track.insertBefore(last, slides[0]);
+  track.appendChild(first);
+  function centerOf(el) { return el.offsetLeft - (track.clientWidth - el.clientWidth) / 2; }
+  function jump(el) { track.style.scrollSnapType = 'none'; track.scrollLeft = centerOf(el); track.offsetHeight; track.style.scrollSnapType = ''; }
+  window.addEventListener('load', function () { jump(slides[0]); });
+  jump(slides[0]);
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', (i + 1) + '번째 배너');
+    b.addEventListener('click', function () { go(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = dotsBox.querySelectorAll('button');
+  function go(i) {
+    var target = i >= slides.length ? first : i < 0 ? last : slides[i];
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({ left: centerOf(target), behavior: 'smooth' });
+    mark();
+  }
+  function mark() { dots.forEach(function (d, i) { d.setAttribute('aria-current', i === current ? 'true' : 'false'); }); }
+  function restart() { clearInterval(timer); timer = setInterval(function () { go(current + 1); }, 9000); }
+  var t;
+  track.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var mid = track.scrollLeft + track.clientWidth / 2;
+      function dist(el) { return Math.abs(el.offsetLeft + el.clientWidth / 2 - mid); }
+      /* 복사본에 멈췄으면 같은 그림의 진짜 배너로 몰래 옮긴다 */
+      if (dist(first) < first.clientWidth / 2) { jump(slides[0]); current = 0; mark(); return; }
+      if (dist(last) < last.clientWidth / 2) { jump(slides[slides.length - 1]); current = slides.length - 1; mark(); return; }
+      var best = 0, gap = Infinity;
+      slides.forEach(function (s, i) { var d = dist(s); if (d < gap) { gap = d; best = i; } });
+      current = best; mark();
+    }, 150);
+  });
+  mark(); restart();
+})();
+</script>
+<script charset="UTF-8" class="daum_roughmap_loader_script" src="https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js"></script>
+<script charset="UTF-8">
+  if (window.daum && daum.roughmap) {
+    new daum.roughmap.Lander({"timestamp":"1641885283292","key":"28rn7","mapWidth":"100%","mapHeight":"320"}).render();
+  }
+</script>
+</body>
+</html>
