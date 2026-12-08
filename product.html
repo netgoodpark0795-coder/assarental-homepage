@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상품 상세 | 아싸렌탈</title>
+<meta name="description" content="아싸렌탈 상품 상세 정보 - 렌탈 요금제, 사양, 렌탈 안내. 상담 1800-0795">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="icon" type="image/svg+xml" href="images/logo/logo.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 상세페이지에만 쓰는 모양 (나머지는 style.css 그대로) */
+  .pd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  .pd-top .logo img { width: 110px; }
+  .pd-top-call { text-decoration: none; color: #000; text-align: right; line-height: 1.1; }
+  .pd-top-call small { display: block; font-size: 12px; font-weight: 700; }
+  .pd-top-call strong { font-size: 22px; font-weight: 900; }
+  .crumb { padding: 12px 16px 0; font-size: 13px; color: var(--gray); }
+  .crumb a { color: var(--gray); }
+  .pd-hero { display: grid; gap: 20px; padding: 16px; }
+  .pd-main { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .pd-main img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .pd-thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+  .pd-thumbs button { flex: 0 0 64px; padding: 0; border: 2px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; overflow: hidden; }
+  .pd-thumbs button[aria-pressed="true"] { border-color: var(--navy); }
+  .pd-thumbs img { width: 60px; height: 60px; object-fit: contain; }
+  .pd-cat { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--bg); color: var(--navy); font-size: 13px; font-weight: 700; }
+  .pd-name { margin: 8px 0 6px; font-size: 22px; line-height: 1.35; letter-spacing: -0.4px; overflow-wrap: anywhere; }
+  .pd-desc { color: var(--gray); font-size: 15px; }
+  .pd-price { margin: 14px 0; padding: 14px 16px; border-radius: 12px; background: var(--bg); font-size: 15px; color: var(--gray); }
+  .pd-price strong { font-size: 28px; color: var(--navy); font-weight: 900; }
+  .pd-headline { font-weight: 800; white-space: pre-line; margin-bottom: 10px; }
+  .pd-feat { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pd-feat li { padding: 6px 12px; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); font-size: 14px; font-weight: 700; }
+  .pd-opt { margin-bottom: 14px; font-size: 14px; }
+  .pd-opt dt { font-weight: 800; margin-top: 8px; }
+  .pd-opt dd { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pd-opt dd span { padding: 4px 10px; border-radius: 8px; background: var(--bg); }
+  .pd-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pd-btns .btn { width: 100%; }
+  .pd-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: 15px; }
+  .pd-table th, .pd-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre-line; }
+  .pd-table th { width: 36%; background: var(--bg); font-weight: 700; }
+  .pd-note { margin: 0 0 10px; color: var(--gray); font-size: 14px; white-space: pre-line; }
+  .pd-sub { margin: 18px 0 10px; font-size: 17px; }
+  .pd-detail img { width: 100%; max-width: 860px; margin: 0 auto; }
+  .pd-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pd-steps li { padding: 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-weight: 700; }
+  .pd-steps b { display: block; color: var(--green); font-size: 20px; }
+  .pd-notices { display: grid; gap: 10px; counter-reset: n; }
+  .pd-notices li { padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+  .pd-notices strong { display: block; margin-bottom: 4px; }
+  .pd-notices p { color: var(--gray); font-size: 14px; white-space: pre-line; }
+  .pd-empty { padding: 60px 16px; text-align: center; }
+  @media (min-width: 900px) {
+    .pd-top { max-width: 1200px; margin: 0 auto; padding: 20px 24px; border: 0; }
+    .pd-top .logo img { width: 180px; }
+    .pd-top-call strong { font-size: 32px; }
+    .crumb, .pd-hero { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+    .pd-hero { grid-template-columns: 1fr 1fr; gap: 48px; padding-top: 24px; padding-bottom: 40px; align-items: start; }
+    .pd-name { font-size: 30px; }
+    .pd-steps { grid-template-columns: repeat(4, 1fr); }
+    .pd-table { max-width: 860px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="pd-top">
+  <a class="logo" href="index.html"><img src="images/logo/logo.svg" alt="아싸렌탈 홈으로" width="300" height="90"></a>
+  <a class="pd-top-call" href="tel:1800-0795"><small>친절 상담</small><strong>1800-0795</strong></a>
+</header>
+
+<nav class="menu" aria-label="카테고리">
+  <ul><li><a href="index.html#inkjet">잉크젯복합기</a></li><li><a href="index.html#laser">레이저복합기</a></li><li><a href="index.html#shredder">문서세단기</a></li><li><a href="index.html#computer">컴퓨터·노트북</a></li><li><a href="index.html#tv">모니터·대형TV</a></li><li><a href="index.html#plotter">플로터</a></li><li><a href="index.html#medical">의료기기</a></li><li><a href="index.html#location">전국지점안내</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#event">이벤트</a></li></ul>
+</nav>
+
+<main id="pd"><p class="pd-empty">상품 정보를 불러오는 중이에요…</p></main>
+
+<footer class="foot">
+  <img src="images/logo/logo_w.svg" alt="아싸렌탈" width="150" height="45">
+  <p><strong>(주)태양프라자</strong></p>
+  <p>대표 : 박동진</p>
+  <p>주소 : 서울 용산구 원효로2가 1번지 원효오피스텔 301호</p>
+  <p>전화 : <a href="tel:02-3272-3663">02-3272-3663</a></p>
+  <p>사업자 등록번호 : 106-86-34234</p>
+  <p>통신판매업신고번호 : 제 2007-3020095-04806호</p>
+  <p class="copy">Copyright © 아싸렌탈. All Rights Reserved.</p>
+</footer>
+
+<div class="callbar">
+  <a class="callbar-tel" href="tel:1800-0795">📞 전화 상담</a>
+  <a class="callbar-kakao" href="https://open.kakao.com/o/sotfveZd" target="_blank" rel="noopener">💬 카톡 상담</a>
+</div>
+
+<script>
+/* 상품 상세: 주소의 ?id=… 로 data/products.json에서 상품을 찾아 그린다.
+   자료는 scripts/build-products.mjs가 index.html과 assarental.kr에서 만든다. */
+(function () {
+  var main = document.getElementById('pd');
+  var KAKAO = 'https://open.kakao.com/o/sotfveZd';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function section(title, bg) {
+    var s = el('section', 'section' + (bg ? ' service' : ''));
+    s.appendChild(el('h2', null, title));
+    main.appendChild(s);
+    return s;
+  }
+  function table(rows) {
+    var t = el('table', 'pd-table'), b = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('th', null, r.label));
+      tr.appendChild(el('td', null, r.value));
+      b.appendChild(tr);
+    });
+    t.appendChild(b);
+    return t;
+  }
+  function notFound() {
+    main.innerHTML = '';
+    var box = el('div', 'pd-empty');
+    box.appendChild(el('p', null, '찾는 상품이 없어요. 전화로 문의해 주세요.'));
+    var a = el('a', 'btn btn-line', '홈으로 가기'); a.href = 'index.html';
+    box.appendChild(a);
+    main.appendChild(box);
+  }
+
+  var id = new URLSearchParams(location.search).get('id');
+  fetch('data/products.json').then(function (r) { return r.json(); }).then(function (data) {
+    var p = data.products[id];
+    if (!p) return notFound();
+    document.title = p.name + ' | 아싸렌탈';
+    main.innerHTML = '';
+
+    var crumb = el('p', 'crumb');
+    var home = el('a', null, '홈'); home.href = 'index.html';
+    var cat = el('a', null, p.catName); cat.href = 'index.html#' + p.cat;
+    crumb.append(home, ' › ', cat);
+    main.appendChild(crumb);
+
+    /* 사진 + 이름·가격·버튼 */
+    var hero = el('div', 'pd-hero');
+    var photos = p.images.filter(function (s) { return /\/thumb-/.test(s); });
+    if (!photos.length) photos = [p.img];
+    var gal = el('div'), mainBox = el('div', 'pd-main'), big = el('img');
+    big.src = photos[0]; big.alt = p.name; big.width = 600; big.height = 600;
+    mainBox.appendChild(big); gal.appendChild(mainBox);
+    if (photos.length > 1) {
+      var th = el('div', 'pd-thumbs');
+      photos.forEach(function (src, i) {
+        var b = el('button'); b.type = 'button';
+        b.setAttribute('aria-label', (i + 1) + '번째 사진 크게 보기');
+        b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        var im = el('img'); im.src = src; im.alt = ''; b.appendChild(im);
+        b.addEventListener('click', function () {
+          big.src = src;
+          th.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        });
+        th.appendChild(b);
+      });
+      gal.appendChild(th);
+    }
+    hero.appendChild(gal);
+
+    var info = el('div');
+    info.appendChild(el('span', 'pd-cat', p.catName));
+    info.appendChild(el('h1', 'pd-name', p.name));
+    if (p.desc) info.appendChild(el('p', 'pd-desc', p.desc));
+    var price = el('p', 'pd-price');
+    var m = p.price.match(/^(월)\s*([\d,]+)\s*(원)$/);
+    if (m) { price.append(m[1] + ' '); price.appendChild(el('strong', null, m[2])); price.append(m[3]); }
+    else price.textContent = p.price;
+    info.appendChild(price);
+    if (p.headline && !/SPEC$/.test(p.headline)) info.appendChild(el('p', 'pd-headline', p.headline));
+    if (p.features.length) {
+      var ul = el('ul', 'pd-feat');
+      p.features.forEach(function (f) { ul.appendChild(el('li', null, f)); });
+      info.appendChild(ul);
+    }
+    if (p.options.length) {
+      var dl = el('dl', 'pd-opt');
+      p.options.forEach(function (o) {
+        dl.appendChild(el('dt', null, '선택 가능한 ' + o.label));
+        var dd = el('dd');
+        o.values.forEach(function (v) { dd.appendChild(el('span', null, v)); });
+        dl.appendChild(dd);
+      });
+      info.appendChild(dl);
+    }
+    var btns = el('div', 'pd-btns');
+    var tel = el('a', 'btn btn-call', '📞 전화 상담'); tel.href = 'tel:1800-0795';
+    var kk = el('a', 'btn btn-kakao', '💬 카톡 상담'); kk.href = KAKAO; kk.target = '_blank'; kk.rel = 'noopener';
+    btns.append(tel, kk);
+    info.appendChild(btns);
+    hero.appendChild(info);
+    main.appendChild(hero);
+
+    /* 렌탈 요금제 · 사양 */
+    if (p.rental.length || p.specs.length) {
+      var s = section('렌탈 요금제 · 사양', true);
+      if (p.rental.length) {
+        if (p.rentalNote) s.appendChild(el('p', 'pd-note', p.rentalNote));
+        p.rental.forEach(function (g) {
+          if (p.rental.length > 1 || g.title) s.appendChild(el('h3', 'pd-sub', g.title));
+          s.appendChild(table(g.rows));
+        });
+      }
+      if (p.specs.length) {
+        s.appendChild(el('h3', 'pd-sub', '제품 사양'));
+        s.appendChild(table(p.specs));
+      }
+    }
+
+    /* 원래 사이트의 상세 설명 그림 (받아 둔 것만) */
+    var details = p.images.filter(function (src) { return !/\/thumb-/.test(src); });
+    if (details.length) {
+      var d = section('제품 상세 설명');
+      d.classList.add('pd-detail');
+      details.forEach(function (src) { var im = el('img'); im.src = src; im.alt = p.name + ' 상세 설명'; im.loading = 'lazy'; d.appendChild(im); });
+    }
+
+    /* 공통: 일사천리 서비스 · 렌탈 안내 */
+    var c = data.common;
+    if (c.steps.length) {
+      var st = section('24시간 이내 임대 계약 및 설치 완료!', true);
+      var ol = el('ol', 'pd-steps');
+      c.steps.forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, x.num)); li.append(x.text); ol.appendChild(li); });
+      st.appendChild(ol);
+    }
+    if (c.notices.length) {
+      var n = section(c.rentTitle || '렌탈 안내');
+      if (c.rentSub) n.appendChild(el('p', 'pd-note', c.rentSub));
+      var nl = el('ol', 'pd-notices');
+      c.notices.forEach(function (x) { var li = el('li'); li.appendChild(el('strong', null, x.title)); li.appendChild(el('p', null, x.text)); nl.appendChild(li); });
+      n.appendChild(nl);
+    }
+
+    /* 같은 종류 다른 상품 */
+    var others = Object.keys(data.products).filter(function (k) { return k !== id && data.products[k].cat === p.cat; }).slice(0, 4);
+    if (others.length) {
+      var o = section(p.catName + ' 다른 상품');
+      var g = el('ul', 'grid');
+      others.forEach(function (k) {
+        var q = data.products[k], li = el('li', 'card'), a = el('a', 'card-link');
+        a.href = 'product.html?id=' + k;
+        var im = el('img'); im.src = q.img; im.alt = q.name; im.loading = 'lazy'; im.width = 600; im.height = 600;
+        a.append(im, el('p', 'card-name', q.name), el('p', 'card-price', q.price));
+        li.appendChild(a); g.appendChild(li);
+      });
+      o.appendChild(g);
+    }
+  }).catch(notFound);
+})();
+</script>
+</body>
+</html>

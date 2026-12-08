@@ -128,6 +128,9 @@ h1, h2, p { margin: 0; }
   background: #fff; border: 1px solid var(--line); border-radius: 14px;
   padding: 10px; display: flex; flex-direction: column;
 }
+.card-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.card:has(.card-link):hover { border-color: var(--navy); }
+.card-link:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; border-radius: 10px; }
 .card img { aspect-ratio: 1; object-fit: contain; margin-bottom: 8px; }
 .card-name { font-size: 14px; line-height: 1.4; flex: 1; overflow-wrap: anywhere; }
 .card-price { margin-top: 8px; font-size: 14px; color: var(--gray); }
