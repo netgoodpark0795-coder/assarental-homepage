@@ -174,7 +174,7 @@
     info.appendChild(el('h1', 'pd-name', p.name));
     if (p.desc) info.appendChild(el('p', 'pd-desc', p.desc));
     var price = el('p', 'pd-price');
-    var m = p.price.match(/^(월)\s*([\d,]+)\s*(원)$/);
+    var m = p.price.match(/^(.+?)\s*([\d,]+)\s*(원)$/); // "월 30,000원", "1-5일 단기임대 750,000원"
     if (m) { price.append(m[1] + ' '); price.appendChild(el('strong', null, m[2])); price.append(m[3]); }
     else price.textContent = p.price;
     info.appendChild(price);

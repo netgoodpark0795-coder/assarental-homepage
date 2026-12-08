@@ -158,5 +158,6 @@ html = html.replace(/<li class="card">(?!<a class="card-link")([\s\S]*?)<\/li>/g
 fs.writeFileSync(indexPath, html);
 
 console.log(`상품 ${Object.keys(products).length}개 저장 → data/products.json`);
-console.log(`상세 사진 ${imageList.length}장 (${DOWNLOAD ? '받음' : '아직 안 받음: --download-images로 받기'})`);
+const used = Object.values(products).reduce((n, p) => n + p.images.length, 0);
+console.log(`상세 사진 ${imageList.length}장 중 ${used}장 들어감` + (used < imageList.length && !DOWNLOAD ? ' (안 받은 사진은 --download-images로 받기)' : ''));
 if (process.argv.includes('--list-images')) imageList.forEach((i) => console.log(i.id, i.url));
