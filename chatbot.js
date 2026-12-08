@@ -1,4 +1,4 @@
-/* 홈페이지 도우미: 이 페이지에 적힌 글만 찾아서 답한다 (AI 아님, 돈 안 듦).
+/* 아싸챗봇: 이 페이지에 적힌 글만 찾아서 답한다 (AI 아님, 돈 안 듦).
    상품·가격·주소를 index.html에서 고치면 도우미 답도 저절로 바뀐다. */
 (function () {
   'use strict';
@@ -123,7 +123,17 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.cb-open{position:fixed;right:16px;bottom:80px;z-index:40;display:flex;align-items:center;gap:6px;padding:12px 16px;border:0;border-radius:999px;background:var(--green,#80bb0f);color:#fff;font:inherit;font-size:15px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}' +
+    '.cb-open{position:fixed;right:12px;bottom:76px;z-index:40;display:flex;align-items:center;padding:0;border:0;background:none;font:inherit;cursor:pointer}' +
+    '.cb-open[hidden]{display:none}' +
+    '.cb-label{margin-right:-10px;padding:7px 18px 7px 12px;border-radius:999px 0 0 999px;background:var(--green,#80bb0f);color:#fff;font-size:15px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.18)}' +
+    '.cb-robot{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--navy,#0242a3);border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}' +
+    '.cb-robot svg{width:46px;height:46px}' +
+    '.cb-open:hover .cb-robot,.cb-open:focus-visible .cb-robot{transform:scale(1.06)}' +
+    '.cb-antenna{transform-origin:32px 17px;animation:cb-wave 2.4s ease-in-out infinite}' +
+    '@keyframes cb-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}' +
+    '@media (prefers-reduced-motion:reduce){.cb-antenna{animation:none}}' +
+    '.cb-head-robot{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:#fff}.cb-head-robot svg{width:30px;height:30px}' +
+    '.cb-head-l{display:flex;align-items:center;gap:10px}' +
     '.cb-panel{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;height:min(80vh,560px);background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.25)}' +
     '.cb-panel[hidden]{display:none}' +
     '.cb-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--navy,#0242a3);color:#fff;border-radius:16px 16px 0 0}' +
@@ -141,24 +151,39 @@
     '.cb-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#e6e8ec)}' +
     '.cb-form input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line,#e6e8ec);border-radius:10px;font:inherit;font-size:16px}' +
     '.cb-form button{height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--navy,#0242a3);color:#fff;font:inherit;font-weight:800;cursor:pointer}' +
-    '@media (min-width:900px){.cb-open{bottom:24px;right:24px}.cb-panel{left:auto;right:24px;bottom:24px;width:380px;border-radius:16px}}';
+    '@media (min-width:900px){.cb-open{bottom:24px;right:24px}.cb-robot{width:72px;height:72px}.cb-robot svg{width:52px;height:52px}.cb-panel{left:auto;right:24px;bottom:24px;width:380px;border-radius:16px}}';
   document.head.appendChild(css);
+
+  /* 아싸챗봇 로봇 얼굴 (회사 색: 남색·연두·노랑). light=true는 남색 바탕 위에 쓰는 흰 로봇 */
+  function robot(light) {
+    var face = light ? '#fff' : 'var(--navy,#0242a3)';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+      '<g class="cb-antenna"><line x1="32" y1="7" x2="32" y2="17" stroke="' + face + '" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="4.5" fill="#ffd400"/></g>' +
+      '<rect x="6" y="28" width="7" height="14" rx="3.5" fill="' + face + '"/><rect x="51" y="28" width="7" height="14" rx="3.5" fill="' + face + '"/>' +
+      '<rect x="11" y="17" width="42" height="36" rx="13" fill="' + face + '"/>' +
+      '<rect x="17" y="24" width="30" height="17" rx="8.5" fill="#011131"/>' +
+      '<circle cx="25.5" cy="32.5" r="4" fill="#80bb0f"/><circle cx="38.5" cy="32.5" r="4" fill="#80bb0f"/>' +
+      '<circle cx="27" cy="31" r="1.3" fill="#fff"/><circle cx="40" cy="31" r="1.3" fill="#fff"/>' +
+      '<path d="M26 46q6 4 12 0" stroke="' + (light ? 'var(--navy,#0242a3)' : '#fff') + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '</svg>';
+  }
 
   var openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'cb-open';
   openBtn.setAttribute('aria-controls', 'cb-panel');
   openBtn.setAttribute('aria-expanded', 'false');
-  openBtn.innerHTML = '<span aria-hidden="true">💬</span> 궁금한 점 물어보기';
+  openBtn.setAttribute('aria-label', '아싸챗봇 열기');
+  openBtn.innerHTML = '<span class="cb-label" aria-hidden="true">아싸챗봇</span><span class="cb-robot">' + robot(true) + '</span>';
 
   var panel = document.createElement('div');
   panel.id = 'cb-panel';
   panel.className = 'cb-panel';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', '홈페이지 도우미');
+  panel.setAttribute('aria-label', '아싸챗봇');
   panel.innerHTML =
-    '<div class="cb-head"><div><strong>홈페이지 도우미</strong><small>이 홈페이지에 적힌 내용만 찾아 드려요</small></div>' +
+    '<div class="cb-head"><div class="cb-head-l"><span class="cb-head-robot">' + robot(false) + '</span><div><strong>아싸챗봇</strong><small>이 홈페이지에 적힌 내용만 찾아 드려요</small></div></div>' +
     '<button type="button" class="cb-x" aria-label="닫기">×</button></div>' +
     '<div class="cb-log" aria-live="polite"></div>' +
     '<form class="cb-form"><label class="sr-only" for="cb-q">질문</label>' +
@@ -215,7 +240,7 @@
     panel.hidden = false;
     openBtn.hidden = true;
     openBtn.setAttribute('aria-expanded', 'true');
-    if (!greeted) { greeted = true; say('안녕하세요! 아싸렌탈 홈페이지에 적힌 내용 중에서 찾아 드려요. 궁금한 것을 짧게 써 주세요.' + chips()); }
+    if (!greeted) { greeted = true; say('안녕하세요! 저는 아싸챗봇이에요. 아싸렌탈 홈페이지에 적힌 내용 중에서 찾아 드려요. 궁금한 것을 짧게 써 주세요.' + chips()); }
     input.focus();
   }
   function close() {
